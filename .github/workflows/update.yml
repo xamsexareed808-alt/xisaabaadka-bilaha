@@ -1,0 +1,64 @@
+name: Cusboonaysii xogta (Google Sheet)
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # maalin kasta 06:00 (waqtiga Soomaaliya)
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Dib u dhis xitaa haddii xogtu isma beddelin"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Hubi siraha
+        id: s
+        env:
+          SHEET_PUB_URL: ${{ secrets.SHEET_PUB_URL }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          if [ -z "$SHEET_PUB_URL" ] || [ -z "$SITE_PASSWORD" ]; then
+            echo "::warning::SHEET_PUB_URL ama SITE_PASSWORD lama dhigin (Settings → Secrets and variables → Actions). Waa la joojiyay."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.s.outputs.ok == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.s.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Akhri sheet-ka, qufulo, dhis index.html
+        if: steps.s.outputs.ok == 'true'
+        env:
+          SHEET_PUB_URL: ${{ secrets.SHEET_PUB_URL }}
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: node build/build.js ${{ inputs.force && '--force' || '' }}
+
+      - name: Daabac (commit) haddii uu isbeddel jiro
+        if: steps.s.outputs.ok == 'true'
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Isbeddel ma jiro."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Xogta sheet-ka: cusboonaysiin $(date -u +%Y-%m-%d)"
+          git push

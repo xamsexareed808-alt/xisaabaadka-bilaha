@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xisaabaadka Bilaha · Ma'ahad al-Sunna</title>
+<meta name="description" content="Biilasha fasallada iyo ururinta lacagta bil kasta: wadarta, la bixiyay, haraaga iyo heerka ururinta.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13315c">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ea;--card:#ffffff;--ink:#0d1b2e;--soft:#3c4a5e;--mute:#5b6779;
+  --navy:#13315c;--navy2:#0f284c;--gold:#d9a62e;--line:#ddd4bf;--tint:#efe7d3;--row:#faf8f2;
+  --bar:#13315c;--bar2:#2d5c99;--track:#e7e1d1;
+  --good:#16683a;--goodbg:#dff3e6;--warn:#8a5a00;--warnbg:#fdf0cf;--bad:#a4161a;--badbg:#fbe1e1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1a30;--card:#12264a;--ink:#f2f5fa;--soft:#c6d1e2;--mute:#a7b4c9;
+  --line:#2a4470;--tint:#162e56;--row:#14294f;--bar:#8fb6ec;--bar2:#5f8fd1;--track:#23406d;
+  --good:#7fe0a3;--goodbg:#123d27;--warn:#f6c35b;--warnbg:#3f300c;--bad:#ff9c9c;--badbg:#481a1d;}}
+:root[data-theme="dark"]{
+  --bg:#0b1a30;--card:#12264a;--ink:#f2f5fa;--soft:#c6d1e2;--mute:#a7b4c9;
+  --line:#2a4470;--tint:#162e56;--row:#14294f;--bar:#8fb6ec;--bar2:#5f8fd1;--track:#23406d;
+  --good:#7fe0a3;--goodbg:#123d27;--warn:#f6c35b;--warnbg:#3f300c;--bad:#ff9c9c;--badbg:#481a1d;}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.12;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px}
+.num{font-variant-numeric:tabular-nums}
+.ar{font-family:"Noto Naskh Arabic","Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate}
+.band{padding:clamp(32px,4.5vw,60px) max(5vw,16px)}
+.wrap{max-width:1200px;margin:0 auto}
+.lead{color:var(--soft);margin:8px 0 22px;max-width:70ch}
+
+nav{position:sticky;top:0;z-index:30;background:rgba(15,40,76,.97);color:#fff;padding:10px max(5vw,16px);border-bottom:2px solid var(--gold)}
+nav .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Lora,serif;color:#fff;text-decoration:none;white-space:nowrap}
+.brand .mark{width:38px;height:38px;border-radius:50%;background:#fff;object-fit:contain;padding:2px;box-shadow:0 0 0 2px var(--gold)}
+.lh{background:#fff;border-bottom:4px solid #820b17;padding:14px max(5vw,16px);text-align:center}
+.lh img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto}
+.brand .dot{width:34px;height:34px;border-radius:50%;background:var(--gold);color:#13315c;display:grid;place-items:center;font:800 15px Inter,sans-serif}
+.menu{list-style:none;display:flex;gap:4px;margin:0 0 0 auto;padding:0}
+.mi{position:relative}
+.mt{display:inline-flex;align-items:center;gap:6px;font:600 15px Inter,sans-serif;color:#fff;background:transparent;border:0;padding:9px 14px;border-radius:10px;cursor:pointer}
+.mt:hover,.mi.open .mt{background:rgba(255,255,255,.12)}
+.mt .cv{width:12px;height:12px;transition:transform .2s}
+.mi.open .mt .cv{transform:rotate(180deg)}
+.dd{position:absolute;top:calc(100% + 12px);left:50%;transform:translate(-50%,6px);min-width:290px;background:#fff;color:#0d1b2e;border-radius:16px;padding:16px;box-shadow:0 24px 50px -18px rgba(13,27,46,.55),0 0 0 1px rgba(13,27,46,.08);opacity:0;visibility:hidden;transition:opacity .16s,transform .16s,visibility .16s;z-index:40}
+.dd::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:3px 0 0 0}
+.dd::after{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.mi.open .dd{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd.wide{min-width:520px}
+@media(min-width:821px){.mi:last-child .dd{left:auto;right:0;transform:translateY(6px)}.mi:last-child.open .dd{transform:none}.mi:last-child .dd::before{left:auto;right:40px;transform:rotate(45deg)}}
+.ddh{margin:0 0 8px;font:700 12.5px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b6779}
+.ddl{display:grid;gap:2px}
+.ddcols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.di{display:flex;gap:12px;align-items:center;padding:8px 10px;border-radius:10px;color:#0d1b2e;text-decoration:none;cursor:pointer;border:0;background:none;width:100%;text-align:left;font:inherit}
+.di:hover,.di:focus-visible,.di.on{background:#efe7d3;outline:none}
+.di .ic{flex:none;width:36px;height:36px;border-radius:10px;background:#e3f1e8;color:#16683a;display:grid;place-items:center}
+.di .ic svg{width:20px;height:20px}
+.di b{display:block;font-size:14.5px;font-weight:700}
+.di small{display:block;font-size:12.5px;color:#5b6779}
+.di .ar{font-size:15px;font-weight:700}
+.di .pill{margin-left:auto;font-size:12px;padding:2px 8px;flex:none;white-space:nowrap}
+.di>span:not(.ic):not(.pill){flex:1 1 auto;min-width:0}
+#ddMonths{min-width:330px}
+.di.cls{padding:6px 10px}
+tr.click{cursor:pointer}
+tr.sel td{background:#fff6dc!important}
+.dcard{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.dhead{background:var(--navy);color:#fff;padding:16px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.dhead h3{color:#fff;flex:1 1 260px}
+.dhead small{display:block;color:#ffe2a0;font:600 13px Inter,sans-serif;margin-top:4px}
+.dmeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line)}
+.dmeta div{background:var(--card);padding:10px 16px}
+.dmeta span{display:block;font-size:12px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.dmeta b{font-size:15px}
+.dsec td{font-size:14.5px}
+.dsec tr.h td{background:var(--tint);font:800 12.5px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.dsec tr.t td{font-weight:800}
+.dsec tr.big td{font-weight:800;font-size:16px;background:var(--row)}
+.dbtns{display:flex;gap:10px;flex-wrap:wrap;padding:14px 20px;border-top:1px solid var(--line)}
+@media(max-width:620px){.dmeta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ddall{display:block;margin-top:12px;padding-top:12px;border-top:1px solid #e6dcc5;color:#13315c;font-weight:700;font-size:14px;text-decoration:none}
+.menu-btn{display:none;margin-left:auto;width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+.links{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.links a{color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:7px 13px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07)}
+.links a:hover{border-color:var(--gold);background:rgba(255,255,255,.15)}
+
+.hero{background:radial-gradient(circle at 85% 30%,rgba(217,166,46,.22),transparent 55%),linear-gradient(180deg,#13315c,#0f284c);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:28px;align-items:center}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:rgba(217,166,46,.16);border:1px solid rgba(217,166,46,.55);color:#ffe2a0;font-weight:700;font-size:14px;margin:0 0 14px}
+.hero h1{font-size:clamp(32px,5vw,54px)}
+.hero h1 em{color:var(--gold);font-style:normal}
+.hero p.sub{color:#e3eaf5;font-size:17px;margin:12px 0 20px;max-width:56ch}
+.pick{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pick label{font-weight:700;color:#ffe2a0}
+select{font:600 16px Inter,sans-serif;padding:10px 38px 10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 12px) 52%;background-size:6px 6px;background-repeat:no-repeat;cursor:pointer}
+.hero select{border-color:var(--gold);background-color:#fff;color:#13315c}
+.ring{justify-self:end;text-align:center}
+.ring svg{width:min(230px,52vw);height:auto;display:block}
+.ring small{display:block;color:#e3eaf5;font-weight:600;margin-top:6px}
+
+.kpis{display:grid;grid-template-columns:repeat(var(--cols,6),minmax(0,1fr));gap:14px;margin-top:-34px;position:relative}
+.kpi{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c,var(--navy));border-radius:14px;padding:16px 16px 14px;box-shadow:0 10px 24px -18px rgba(13,27,46,.55)}
+.kpi .l{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.kpi .v{font:800 clamp(22px,2.4vw,30px)/1.15 Inter,sans-serif;margin:6px 0 4px;color:var(--ink)}
+.kpi .d{font-size:13px;font-weight:600;color:var(--mute)}
+.kpi .d.up{color:var(--good)} .kpi .d.down{color:var(--bad)}
+
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:4px}
+.card .cap{color:var(--mute);font-size:14px;margin:0 0 14px}
+
+.summary{white-space:pre-wrap;font:500 15.5px/1.65 Inter,sans-serif;background:var(--row);border:1px dashed var(--line);border-radius:12px;padding:16px;margin:0}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--navy);color:#fff;font:700 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.12)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 14px}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:700 14px Inter,sans-serif;padding:8px 16px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+input[type=search]{font:500 15px Inter,sans-serif;padding:9px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-width:200px}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:11px 14px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+thead th{background:var(--navy);color:#fff;font-weight:700;font-size:13.5px;letter-spacing:.02em;position:sticky;top:0}
+thead th button{all:unset;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+thead th button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+tbody tr:nth-child(even){background:var(--row)}
+tbody tr:hover{background:var(--tint)}
+tfoot td{font-weight:800;background:var(--tint);border-top:2px solid var(--navy);border-bottom:0}
+tr.sub td{font-weight:700;background:var(--tint)}
+td .so{display:block;font-size:12.5px;color:var(--mute);font-weight:600}
+td .ar{font-size:16.5px;font-weight:700}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:800;font-size:13.5px}
+.pill.g{background:var(--goodbg);color:var(--good)} .pill.w{background:var(--warnbg);color:var(--warn)} .pill.b{background:var(--badbg);color:var(--bad)}
+.pill i{font-style:normal}
+.minibar{display:inline-block;width:70px;height:8px;border-radius:4px;background:var(--track);vertical-align:middle;margin-right:8px;overflow:hidden}
+.minibar b{display:block;height:100%;background:var(--bar);border-radius:4px}
+
+.chart{width:100%;height:auto;display:block;overflow:visible}
+.chart text{fill:var(--ink);font:600 13px Inter,sans-serif}
+.chart .ax{fill:var(--mute);font-weight:500;font-size:12px}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .hit{fill:transparent;cursor:default}
+.chart .hit:hover+.mk,.chart .mk:hover{opacity:.82}
+.hb{display:grid;gap:4px}
+.hbr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center;padding:3px 0;border-radius:8px}
+.hbr:not(.ax):hover{background:var(--tint)}
+.hbl{text-align:right;line-height:1.15}
+.hbl .ar{display:block;font-size:15px;font-weight:700}
+.hbl small{display:block;color:var(--mute);font-size:11.5px;font-weight:600}
+.hbt{position:relative;display:flex;align-items:center;gap:8px;height:22px;margin-right:66px}
+.hbt b{display:block;height:16px;background:var(--bar);border-radius:0 4px 4px 0;flex:none}
+.hbt em{font-style:normal;font-weight:800;font-size:13.5px;white-space:nowrap}
+.hbt .ref{position:absolute;top:-4px;bottom:-4px;border-left:2px dashed var(--gold)}
+.hbr.ax .hbt{height:16px;border-top:1px solid var(--line)}
+.hbr.ax .hbt span{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--mute);top:2px}
+.inl{position:relative;margin:4px 0 8px;padding:10px 40px 10px 14px;background:var(--tint);border-left:4px solid var(--navy);border-radius:10px;font:500 14px/1.55 Inter,sans-serif;color:var(--ink)}
+.inl b{font-weight:800}
+.inlx{position:absolute;top:6px;right:6px;width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:var(--ink);font-size:16px;cursor:pointer}
+@media (hover:none){#tip{display:none!important}}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;color:var(--soft);margin-top:10px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+#tip{position:fixed;pointer-events:none;z-index:50;background:#0d1b2e;color:#fff;border-radius:10px;padding:9px 12px;font:500 13.5px/1.45 Inter,sans-serif;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);opacity:0;transition:opacity .12s;max-width:260px}
+#tip b{font-weight:800}
+.empty{color:var(--mute);font-style:italic;margin:6px 0 0}
+.howto ol{margin:6px 0 0;padding-left:22px}
+.howto code{background:var(--tint);padding:1px 6px;border-radius:6px;font-size:14px}
+footer{background:#0b1d38;color:#d4ddeb;padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+footer b{color:var(--gold)}
+#warn[hidden]{display:none}#warn{margin:0;background:#fdecec;border-top:2px solid #a4161a;border-bottom:2px solid #a4161a;color:#7a1014;padding:12px max(5vw,16px);font-size:14.5px}#warn b{display:block;margin-bottom:4px}#warn ul{margin:0;padding-left:20px}
+
+
+@media(max-width:1000px){.kpis{--cols:3!important}}
+@media(max-width:820px){.grid2,.hero .wrap{grid-template-columns:minmax(0,1fr)}.ring{justify-self:center}
+  nav .wrap{position:relative;flex-wrap:nowrap}.menu-btn{display:inline-flex}
+  .menu{display:none;position:absolute;top:calc(100% + 10px);left:calc(-1 * max(5vw,16px));right:calc(-1 * max(5vw,16px));flex-direction:column;background:#0f284c;padding:8px max(5vw,16px) 16px;border-bottom:2px solid var(--gold);max-height:calc(100vh - 70px);overflow:auto}
+  nav.open .menu{display:flex}
+  .mt{width:100%;justify-content:space-between;font-size:16px;padding:12px 6px;border-radius:0;border-bottom:1px solid rgba(255,255,255,.12)}
+  .dd,.dd.wide{position:static;transform:none;min-width:0;display:none;opacity:1;visibility:visible;margin:8px 0;box-shadow:none}
+  .dd::before{display:none}
+  .mi.open .dd{display:block;transform:none}
+  .ddcols{grid-template-columns:1fr}}
+@media(max-width:520px){.hbr{grid-template-columns:104px minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}input[type=search]{min-width:0;flex:1 1 100%}}
+
+@media print{
+  @page{size:A4;margin:12mm}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--soft:#222;--mute:#333;--row:#f7f7f7;--tint:#eef1f6}
+  nav,.tools,.noprint,#tip,footer{display:none!important}
+  .lh{padding:0 0 8px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.lh img{max-width:120mm}
+  body{font-size:12px}
+  .band{padding:10px 0}
+  .hero{background:#13315c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:16px}
+  .kpis{margin-top:10px}
+  .kpi,.card,.tablewrap{box-shadow:none;break-inside:avoid}
+  thead th,tfoot td,.pill,.kpi,.minibar b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,td{padding:6px 8px}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><img class="mark" src="logo-mark.png" alt="" width="38" height="38">Xisaabaadka Bilaha</a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-label="Fur menu-ga" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="menu" id="menu">
+    <li class="mi"><button class="mt" aria-expanded="false">Bilaha<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Dooro bisha</p><div id="ddMonths" class="ddl"></div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Fasallada<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd wide"><div class="ddcols"><div><p class="ddh">Dugsiga dhexe</p><div id="ddDhexe" class="ddl"></div></div><div><p class="ddh">Dugsiga sare</p><div id="ddSare" class="ddl"></div></div></div>
+      <a class="ddall" href="#fasallada">Arag shaxda dhammaan fasallada →</a></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Warbixin<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Warbixinta maamulka</p><div class="ddl">
+        <a href="#kooban" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><b>Warbixin degdeg ah</b><small>Qoraalka kooban ee bisha</small></span></a>
+        <a href="#" class="di" data-act="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9.5 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8-.3 1.6c-3.5.3-7.4-3.6-7.1-7.1l1.6-.3.8 1.8z"/></svg></span><span><b>Ku dir WhatsApp</b><small>U dir maamulka</small></span></a>
+        <a href="#" class="di" data-act="print"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg></span><span><b>Daabac / PDF</b><small>Warbixin dhammaystiran</small></span></a>
+        <a href="#" class="di" data-act="copy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span><span><b>Koobi garee qoraalka</b><small>Si aad meel kale ugu dhejiso</small></span></a>
+      </div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Isbeddelka<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Bilaha la barbardhigay</p><div class="ddl">
+        <a href="#trendRateC" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 15l5-5 4 3 7-7"/></svg></span><span><b>Heerka ururinta bil kasta</b><small>Khadka isbeddelka</small></span></a>
+        <a href="#trendAmtC" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 17V9M11 17V5M16 17v-6"/></svg></span><span><b>La bixiyay iyo haraaga</b><small>Wadarta bil kasta</small></span></a>
+        <a href="#mtbl" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span><b>Shaxda bilaha</b><small>Discount, Balance, isbeddel</small></span></a>
+        <a href="#fasal" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>Taariikhda fasalka</b><small>Hal fasal, bil kasta</small></span></a>
+      </div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Xisaab-xidh<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Xisaab-xidhka bisha</p><div id="ddClose" class="ddl"></div><a class="ddall" href="#xisaabxidh">Arag xisaab-xidhka bishan →</a></div></li>
+  </ul>
+</div></nav>
+
+<div class="lh"><img src="logo-full.png" alt="Machadka Al-Sunnah · Ee barashada Culuumta Shareecada · معهد السنة الثانوي لعلوم الشريعة" width="859" height="122"></div>
+<div id="warn" hidden></div>
+<header class="band hero" style="padding-bottom:64px"><div class="wrap">
+  <div>
+    <p class="chip">Xafiiska Xisaabaadka · Warbixinta ururinta</p>
+    <h1>Ururinta bisha <em id="hBil">…</em></h1>
+    <p class="sub" id="hSub">Biilasha fasallada iyo lacagta la ururiyay.</p>
+    <div class="pick noprint"><label for="bil">Dooro bisha:</label><select id="bil"></select>
+      <button class="btn line" style="color:#fff;border-color:rgba(255,255,255,.45)" onclick="print()">Daabac / PDF</button></div>
+  </div>
+  <div class="ring" id="ring"></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="kpis" id="kpis"></div></div></section>
+
+<section class="band" id="kooban" style="padding-top:8px"><div class="wrap grid2">
+  <div class="card">
+    <h3>Warbixin degdeg ah</h3>
+    <p class="cap">Qoraal diyaar ah oo aad u diri karto maamulka (WhatsApp, email).</p>
+    <pre class="summary" id="summary"></pre>
+    <div class="row noprint" style="margin-top:12px"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener" style="background:#1f8f4e;border-color:#1f8f4e">Ku dir WhatsApp</a><button class="btn line" id="copy">Koobi garee qoraalka</button><span id="copied" class="cap" style="margin:0"></span></div>
+  </div>
+  <div class="card">
+    <h3>Haraaga fasal kasta</h3>
+    <p class="cap">Lacagta aan weli la bixin, laga bilaabo kan ugu badan. Dul mar bar si aad u aragto faahfaahinta.</p>
+    <div id="dueChart"></div>
+  </div>
+</div></section>
+
+<section class="band" id="fasallada" style="background:var(--tint)"><div class="wrap">
+  <h2>Fasallada</h2>
+  <p class="lead">Riix cinwaan kasta si aad u kala soocdo. Heerka ururinta: <span class="pill g"><i>●</i>95%+ fiican</span> <span class="pill w"><i>▲</i>85–95% dhexdhexaad</span> <span class="pill b"><i>■</i>ka hooseeya 85%</span></p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Heerka"><button data-h="all" aria-pressed="true">Dhammaan</button><button data-h="Dhexe" aria-pressed="false">Dugsiga dhexe</button><button data-h="Sare" aria-pressed="false">Dugsiga sare</button></div>
+    <input type="search" id="q" placeholder="Raadi fasal…" aria-label="Raadi fasal">
+  </div>
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <div class="card" style="margin-top:20px">
+    <h3>Heerka ururinta fasal kasta</h3>
+    <p class="cap">Boqolkiiba inta la bixiyay marka loo eego wadarta biilasha. Xariiqda dhibcaha leh waa celceliska dugsiga.</p>
+    <div id="rateChart"></div>
+  </div>
+</div></section>
+
+<section class="band" id="bilaha"><div class="wrap">
+  <h2>Isbeddelka bilaha</h2>
+  <p class="lead">Wadarta dugsiga bil kasta. Bil kasta oo cusub oo lagu daro xogta ayaa halkan si toos ah ugu soo baxaysa.</p>
+  <div class="grid2">
+    <div class="card" id="trendRateC"><h3>Heerka ururinta bil kasta</h3><p class="cap">Boqolkiiba la ururiyay.</p><div id="trendRate"></div></div>
+    <div class="card" id="trendAmtC"><h3>La bixiyay iyo haraaga</h3><p class="cap">Wadarta biilasha bil kasta, oo loo kala qaaday la bixiyay iyo haraaga.</p><div id="trendAmt"></div></div>
+  </div>
+  <div class="tablewrap" style="margin-top:20px"><table id="mtbl"></table></div>
+</div></section>
+
+<section class="band" id="xisaabxidh"><div class="wrap">
+  <h2>Xisaab-xidhka bisha</h2>
+  <p class="lead" id="cLead"></p>
+  <div class="kpis" id="cKpis" style="margin-top:0;--cols:6"></div>
+  <div id="cBody"></div>
+</div></section>
+
+<section class="band" id="fasal" style="background:var(--tint)"><div class="wrap">
+  <h2>Taariikhda fasalka</h2>
+  <p class="lead">Dooro fasal si aad u aragto tirooyinkiisa bil kasta.</p>
+  <div class="tools"><select id="cls" aria-label="Dooro fasal"></select></div>
+  <div class="tablewrap"><table id="ctbl"></table></div>
+</div></section>
+
+<section class="band howto noprint"><div class="wrap card">
+  <h3>Sida bil cusub loogu daro</h3>
+  <ol>
+    <li>Fur faylka <code>bilaha.js</code>.</li>
+    <li>Koobi garee qaybta bisha ugu dambaysa (<code>{ bil: "2026-11", … }</code>), ku dheji hoosteeda, kana dhex dhig hakad <code>,</code>.</li>
+    <li>Beddel <code>bil</code> (tusaale <code>"2026-12"</code>) iyo tirooyinka fasal kasta: ardayda, wadarta, la bixiyay, haraaga, discount, balance.</li>
+    <li>Kaydi. Bogga ayaa si toos ah u tusaya bisha cusub iyo isbeddelka.</li>
+  </ol>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span><b>Xisaabaadka Bilaha</b> · Ma'ahad al-Sunna</span><span id="src"></span><span id="upd"></span></div></footer>
+<div id="tip" role="tooltip"></div>
+
+<script src="data.js"></script>
+<script>
+const MAGACA_BILAHA=["Janaayo","Febraayo","Maarso","Abriil","Maajo","Juun","Luulyo","Agoosto","Sebtembar","Oktoobar","Nofembar","Diseembar"];
+const bilName=b=>{const[y,m]=b.split("-");return MAGACA_BILAHA[+m-1]+" "+y};
+const bilShort=b=>{const[y,m]=b.split("-");return MAGACA_BILAHA[+m-1].slice(0,3)+" "+y.slice(2)};
+const f2=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const f0=n=>n.toLocaleString("en-US");
+const pc=n=>(n*100).toFixed(1)+"%";
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---- data prep ---- */
+const MONTHS=BILAHA.slice().sort((a,b)=>a.bil.localeCompare(b.bil)).map(m=>{
+  const rows=m.fasallo.filter(r=>r[2]>0||r[1]>0).map(([id,ard,tot,paid,due,disc,bal])=>{
+    const c=FASALLADA[id]||{ar:id,so:id,heer:"Kale"};
+    disc=disc==null?null:+disc;bal=bal==null?null:+bal;
+    const r={id,ar:c.ar,so:c.so,heer:c.heer,ard,tot,paid,due,disc,bal,hore:bal==null?null:bal-due,rate:tot?paid/tot:0};
+    if(Math.abs(tot-paid-(disc||0)-due)>0.01)console.warn("Hubi xogta",m.bil,id,"Wadarta ≠ La bixiyay + Discount + Haraaga");
+    return r;
+  });
+  return{bil:m.bil,xigasho:m.xigasho||"",rows,t:sum(rows),hasD:rows.some(r=>r.disc!=null),hasB:rows.some(r=>r.bal!=null)};
+});
+function sum(rows){const t={ard:0,tot:0,paid:0,due:0,disc:null,bal:null,hore:null,n:rows.length};rows.forEach(r=>{t.ard+=r.ard;t.tot+=r.tot;t.paid+=r.paid;t.due+=r.due;["disc","bal","hore"].forEach(k=>{if(r[k]!=null)t[k]=(t[k]||0)+r[k]})});t.rate=t.tot?t.paid/t.tot:0;return t}
+const status=r=>r>=.95?["g","●","Fiican"]:r>=.85?["w","▲","Dhexdhexaad"]:["b","■","Hoose"];
+const pill=r=>{const[s,i,l]=status(r);return`<span class="pill ${s}" title="${l}"><i>${i}</i>${pc(r)}</span>`};
+
+/* ---- tooltip ---- */
+const tip=document.getElementById("tip");
+const hideTip=()=>{tip.style.opacity=0};
+let lastPtr="mouse";
+document.addEventListener("pointerdown",e=>{lastPtr=e.pointerType||"mouse";if(lastPtr!=="mouse")hideTip()},true);
+addEventListener("scroll",hideTip,{passive:true});
+document.addEventListener("pointerleave",hideTip);
+/* Telefoon/taabasho: sanduuq sabeynaya ma jiro. Taabo bar ama dhibic: faahfaahinta waxay ka soo baxdaa hoosteeda; taabo mar kale si ay u xidhmato. */
+document.addEventListener("click",e=>{if(lastPtr==="mouse")return;const t=e.target.closest("[data-tip]");if(!t)return;
+  const host=t.classList.contains("hbr")?t:(t.closest("svg")||t).parentElement;
+  const nx=t.classList.contains("hbr")?t.nextElementSibling:host.querySelector(":scope > .inl");
+  const open=nx&&nx.classList.contains("inl")?nx:null,same=open&&open._src===t;
+  document.querySelectorAll(".inl").forEach(x=>x.remove());
+  if(same)return;
+  const d=document.createElement("div");d.className="inl";d.innerHTML=t.dataset.tip+'<button type="button" class="inlx" aria-label="Xidh">✕</button>';d._src=t;
+  d.querySelector(".inlx").onclick=ev=>{ev.stopPropagation();d.remove()};
+  if(t.classList.contains("hbr"))t.after(d);else host.appendChild(d);
+});
+document.addEventListener("pointermove",e=>{if(e.pointerType&&e.pointerType!=="mouse"){hideTip();return}const t=e.target.closest("[data-tip]");if(!t){tip.style.opacity=0;return}
+  tip.innerHTML=t.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth,h=tip.offsetHeight;
+  let x=e.clientX+14,y=e.clientY+14;if(x+w>innerWidth-8)x=e.clientX-w-14;if(y+h>innerHeight-8)y=e.clientY-h-14;tip.style.left=x+"px";tip.style.top=y+"px"});
+
+/* ---- state ---- */
+let cur=MONTHS.length-1,sortK="rate",sortDir=1,heer="all",q="";
+const sel=document.getElementById("bil");
+sel.innerHTML=MONTHS.map((m,i)=>`<option value="${i}">${bilName(m.bil)}</option>`).join("");
+const fo=v=>v==null?"—":f2(v);
+const ANY_D=MONTHS.some(m=>m.hasD),ANY_B=MONTHS.some(m=>m.hasB);
+const fromHash=MONTHS.findIndex(m=>"#"+m.bil===location.hash);if(fromHash>=0)cur=fromHash;
+sel.value=cur;sel.onchange=()=>{cur=+sel.value;history.replaceState(null,"","#"+MONTHS[cur].bil);renderMonth()};
+
+function renderMonth(){
+  const M=MONTHS[cur],P=MONTHS[cur-1],t=M.t;
+  document.getElementById("hBil").textContent=bilName(M.bil);
+  document.getElementById("hSub").textContent=`${t.n} fasal · ${f0(t.ard)} arday · Wadarta biilasha ${f2(t.tot)}`;
+  document.getElementById("src").textContent="Xigasho: "+M.xigasho;
+  // ring
+  const R=80,C=2*Math.PI*R,v=t.rate;
+  document.getElementById("ring").innerHTML=`<svg viewBox="0 0 200 200" role="img" aria-label="Heerka ururinta ${pc(v)}"><circle cx="100" cy="100" r="${R}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="18"/><circle cx="100" cy="100" r="${R}" fill="none" stroke="#d9a62e" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C*v} ${C}" transform="rotate(-90 100 100)"/><text x="100" y="104" text-anchor="middle" fill="#fff" style="font:800 38px Inter,sans-serif">${pc(v)}</text><text x="100" y="130" text-anchor="middle" fill="#ffe2a0" style="font:700 13px Inter,sans-serif">LA URURIYAY</text></svg><small>${f2(t.paid)} ka mid ah ${f2(t.tot)}</small>`;
+  // kpis
+  const d=(a,b,fmt,goodUp=true,pts=false)=>{if(!P)return`<span class="d">Bisha ugu horreysa ee xogta</span>`;const x=a-b;if(Math.abs(x)<1e-9)return`<span class="d">Isku mid ${bilShort(P.bil)}</span>`;const up=x>0;const cls=(up===goodUp)?"up":"down";return`<span class="d ${cls}">${up?"▲":"▼"} ${pts?(Math.abs(x)*100).toFixed(1)+" dhibcood":fmt(Math.abs(x))} marka la barbardhigo ${bilShort(P.bil)}</span>`};
+  const p=P?P.t:{};
+  const K=[["Wadarta biilasha",f2(t.tot),d(t.tot,p.tot,f2),"#13315c"],["La bixiyay",f2(t.paid),d(t.paid,p.paid,f2),"#16683a"],["Haraaga",f2(t.due),d(t.due,p.due,f2,false),"#a4161a"],["Heerka ururinta",pc(t.rate),d(t.rate,p.rate,null,true,true),"#d9a62e"],
+    ...(M.hasD?[["Discount",f2(t.disc),P&&P.hasD?d(t.disc,p.disc,f2,false):`<span class="d">La siiyay marka lacagta la qaadayay</span>`,"#7a4fb5"]]:[]),
+    ...(M.hasB?[["Balance (wadarta lagu leeyahay)",f2(t.bal),P&&P.hasB?d(t.bal,p.bal,f2,false):`<span class="d">Haraa hore ${f2(t.hore)} + bishan ${f2(t.due)}</span>`,"#7a1d1d"]]:[]),["Ardayda",f0(t.ard),d(t.ard,p.ard,f0),"#2d5c99"],["Fasallada",f0(t.n),d(t.n,p.n,f0),"#5b6779"]];
+  document.getElementById("kpis").style.setProperty("--cols",K.length>6?4:6);document.getElementById("kpis").innerHTML=K.map(([l,v,dd,c])=>`<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v num">${v}</div>${dd}</div>`).join("");
+  // summary
+  const by=[...M.rows].sort((a,b)=>b.due-a.due),lo=[...M.rows].sort((a,b)=>a.rate-b.rate),hi=[...M.rows].sort((a,b)=>b.rate-a.rate);
+  const lv=["Dhexe","Sare"].map(h=>{const r=M.rows.filter(x=>x.heer===h);return r.length?[h,sum(r)]:null}).filter(Boolean);
+  let s=`Warbixinta ururinta · ${bilName(M.bil)}\nMa'ahad al-Sunna\n\n`+
+  `• Wadarta biilasha: ${f2(t.tot)}\n• La bixiyay: ${f2(t.paid)}\n• Haraaga bishan: ${f2(t.due)}\n`+(M.hasD?`• Discount: ${f2(t.disc)}\n`:"")+(M.hasB?`• Balance (haraa hore ${f2(t.hore)} + bishan ${f2(t.due)}): ${f2(t.bal)}\n`:"")+`• Heerka ururinta: ${pc(t.rate)}\n• Ardayda: ${f0(t.ard)} · Fasallada: ${t.n}\n`;
+  if(P)s+=`\nMarka la barbardhigo ${bilName(P.bil)}: heerka ururinta ${t.rate>=P.t.rate?"kor":"hoos"} ayuu u dhacay ${(Math.abs(t.rate-P.t.rate)*100).toFixed(1)} dhibcood (${pc(P.t.rate)} → ${pc(t.rate)}).\n`;
+  if(lv.length>1)s+=`\n`+lv.map(([h,x])=>`• Dugsiga ${h.toLowerCase()}: ${pc(x.rate)} la ururiyay, haraa ${f2(x.due)}`).join("\n")+"\n";
+  if(M.hasB){const bb=[...M.rows].filter(r=>r.bal!=null).sort((a,b)=>b.bal-a.bal);s+=`\nBalance-ka ugu badan: ${bb.slice(0,3).map(r=>`${r.so} (${f2(r.bal)})`).join(", ")}`}
+  s+=`\nHaraaga ugu badan: ${by.slice(0,3).map(r=>`${r.so} (${f2(r.due)})`).join(", ")}\n`+
+  `Ururinta ugu hooseysa: ${lo.slice(0,3).map(r=>`${r.so} (${pc(r.rate)})`).join(", ")}\n`+
+  `Ururinta ugu sarreysa: ${hi.slice(0,3).map(r=>`${r.so} (${pc(r.rate)})`).join(", ")}`;
+  document.getElementById("summary").textContent=s;
+  document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(s);
+  renderTable();renderDue();renderRate();renderTrends();renderClass();
+}
+document.getElementById("copy").onclick=async()=>{const t=document.getElementById("summary").textContent,o=document.getElementById("copied");
+  try{await navigator.clipboard.writeText(t);o.textContent="Waa la koobi gareeyay ✓"}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById("summary"));getSelection().removeAllRanges();getSelection().addRange(r);o.textContent="Qoraalka waa la doortay, riix Ctrl+C"}setTimeout(()=>o.textContent="",3000)};
+
+/* ---- class table ---- */
+const colsFor=M=>[["name","Fasalka","l"],["ard","Ardayda"],["tot","Wadarta"],["paid","La bixiyay"],...(M.hasD?[["disc","Discount"]]:[]),["due","Haraaga bishan"],...(M.hasB?[["hore","Haraa hore"],["bal","Balance"]]:[]),["rate","Heerka ururinta"]];
+const cells=(M,x)=>`<td class="num">${f0(x.ard)}</td><td class="num">${f2(x.tot)}</td><td class="num">${f2(x.paid)}</td>`+(M.hasD?`<td class="num">${fo(x.disc)}</td>`:"")+`<td class="num">${f2(x.due)}</td>`+(M.hasB?`<td class="num">${fo(x.hore)}</td><td class="num"><b>${fo(x.bal)}</b></td>`:"");
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{heer=b.dataset.h;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderTable()});
+document.getElementById("q").oninput=e=>{q=e.target.value.trim().toLowerCase();renderTable()};
+function renderTable(){
+  const M=MONTHS[cur];const tb=document.getElementById("tbl");const COLS=colsFor(M);
+  tb.tHead.innerHTML="<tr>"+COLS.map(([k,l,c])=>`<th class="${c||""}" aria-sort="${sortK===k?(sortDir>0?"ascending":"descending"):"none"}"><button data-k="${k}">${l}${sortK===k?(sortDir>0?" ▲":" ▼"):""}</button></th>`).join("")+"</tr>";
+  tb.tHead.querySelectorAll("button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=k==="name"||k==="rate"?1:-1}renderTable()});
+  let rows=M.rows.filter(r=>(heer==="all"||r.heer===heer)&&(!q||(r.ar+" "+r.so+" "+r.id).toLowerCase().includes(q)));
+  rows.sort((a,b)=>sortK==="name"?sortDir*a.id.localeCompare(b.id,undefined,{numeric:true}):sortDir*((a[sortK]??-1)-(b[sortK]??-1)));
+  const tr=r=>`<tr><td class="l"><span class="ar">${esc(r.ar)}</span><span class="so">${esc(r.so)}</span></td>${cells(M,r)}<td><span class="minibar"><b style="width:${(r.rate*100).toFixed(1)}%"></b></span>${pill(r.rate)}</td></tr>`;
+  tb.tBodies[0].innerHTML=rows.length?rows.map(tr).join(""):`<tr><td colspan="${COLS.length}" class="l empty">Fasal ku habboon lama helin.</td></tr>`;
+  const t=sum(rows);let foot="";
+  if(heer==="all"&&!q){["Dhexe","Sare"].forEach(h=>{const r=rows.filter(x=>x.heer===h);if(r.length&&r.length<rows.length){const s=sum(r);foot+=`<tr class="sub"><td class="l">Dugsiga ${h.toLowerCase()} (${s.n} fasal)</td>${cells(M,s)}<td>${pill(s.rate)}</td></tr>`}})}
+  foot+=`<tr><td class="l">Wadarta${heer!=="all"||q?" (la shaandheeyay)":""}</td>${cells(M,t)}<td>${rows.length?pill(t.rate):""}</td></tr>`;
+  tb.tFoot.innerHTML=foot;
+}
+
+/* ---- horizontal bar chart helper (HTML) ---- */
+function hbars(el,rows,val,fmt,max,tipf,ref){
+  const ticks=[0,.25,.5,.75,1].map(k=>`<span style="left:${k*100}%">${fmt.ax(max*k)}</span>`).join("");
+  el.innerHTML=`<div class="hb">`+rows.map(r=>{const v=val(r);return`<div class="hbr" data-tip="${esc(tipf(r))}"><span class="hbl"><span class="ar">${esc(r.ar)}</span><small>${esc(r.so)}</small></span><span class="hbt">${ref!=null?`<i class="ref" style="left:${ref/max*100}%"></i>`:""}<b style="width:${Math.max(.5,v/max*100)}%"></b><em class="num" style="margin-right:-66px">${fmt.v(v)}</em></span></div>`}).join("")+
+  `<div class="hbr ax"><span></span><span class="hbt">${ticks}</span></div></div>`;
+}
+const tipC=r=>`<b>${r.ar}</b> · ${r.so}<br>Ardayda: ${f0(r.ard)}<br>Wadarta: ${f2(r.tot)}<br>La bixiyay: ${f2(r.paid)}${r.disc!=null?`<br>Discount: ${f2(r.disc)}`:""}<br>Haraaga bishan: ${f2(r.due)}${r.bal!=null?`<br>Haraa hore: ${f2(r.hore)}<br><b>Balance: ${f2(r.bal)}</b>`:""}<br>Ururinta: ${pc(r.rate)}`;
+function renderDue(){const M=MONTHS[cur],rows=[...M.rows].sort((a,b)=>b.due-a.due),mx=Math.ceil(Math.max(...rows.map(r=>r.due),1)/20)*20;
+  hbars(document.getElementById("dueChart"),rows,r=>r.due,{v:f2,ax:v=>f0(Math.round(v))},mx,tipC)}
+function renderRate(){const M=MONTHS[cur],rows=[...M.rows].sort((a,b)=>a.rate-b.rate);
+  hbars(document.getElementById("rateChart"),rows,r=>r.rate,{v:pc,ax:v=>Math.round(v*100)+"%"},1,tipC,M.t.rate)}
+
+/* ---- trends ---- */
+function renderTrends(){
+  const ms=MONTHS,W=560,H=240,l=48,r=16,t=16,b=34,pw=W-l-r,ph=H-t-b,n=ms.length;
+  const xs=i=>n===1?l+pw/2:l+pw*i/(n-1);
+  // rate line
+  const lo=Math.max(0,Math.floor((Math.min(...ms.map(m=>m.t.rate))-.05)*10)/10),hi=1,y=v=>t+ph*(1-(v-lo)/(hi-lo));
+  let g="";for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g+=`<line class="grid" x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}"/><text class="ax" x="${l-8}" y="${y(v)+4}" text-anchor="end">${Math.round(v*100)}%</text>`}
+  if(n>1)g+=`<polyline fill="none" stroke="var(--bar)" stroke-width="2.5" stroke-linejoin="round" points="${ms.map((m,i)=>xs(i)+","+y(m.t.rate)).join(" ")}"/>`;
+  ms.forEach((m,i)=>{g+=`<g data-tip="<b>${bilName(m.bil)}</b><br>Ururinta: ${pc(m.t.rate)}<br>La bixiyay: ${f2(m.t.paid)}<br>Haraaga: ${f2(m.t.due)}"><circle cx="${xs(i)}" cy="${y(m.t.rate)}" r="16" fill="transparent"/><circle cx="${xs(i)}" cy="${y(m.t.rate)}" r="5.5" fill="var(--bar)" stroke="var(--card)" stroke-width="2"/>${(i===n-1||i===cur)?`<text x="${xs(i)}" y="${y(m.t.rate)-12}" text-anchor="middle" class="num" style="font-weight:800">${pc(m.t.rate)}</text>`:""}</g><text class="ax" x="${xs(i)}" y="${H-10}" text-anchor="middle">${bilShort(m.bil)}</text>`});
+  document.getElementById("trendRate").innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg>`+(n===1?`<p class="empty">Hal bil oo keliya ayaa xogta ku jirta. Markaad bisha xigta ku darto, khadka isbeddelka ayaa soo bixi doona.</p>`:"");
+  // stacked paid/due bars
+  const mx=Math.ceil(Math.max(...ms.map(m=>m.t.tot))*1.08/2000)*2000,yy=v=>t+ph*(1-v/mx),bw=Math.min(56,pw/n*.55),bx=i=>l+pw*(i+.5)/n-bw/2;
+  g="";for(let i=0;i<=4;i++){const v=mx*i/4;g+=`<line class="grid" x1="${l}" x2="${W-r}" y1="${yy(v)}" y2="${yy(v)}"/><text class="ax" x="${l-8}" y="${yy(v)+4}" text-anchor="end">${f0(Math.round(v))}</text>`}
+  ms.forEach((m,i)=>{const x0=bx(i),yp=yy(m.t.paid),yd=yy(m.t.tot),base=yy(0);
+    g+=`<g data-tip="<b>${bilName(m.bil)}</b><br>Wadarta: ${f2(m.t.tot)}<br>La bixiyay: ${f2(m.t.paid)}<br>Haraaga: ${f2(m.t.due)}"><rect x="${x0-6}" y="${t}" width="${bw+12}" height="${ph}" fill="transparent"/><rect x="${x0}" y="${yp+1}" width="${bw}" height="${base-yp-1}" fill="var(--bar)"/><path fill="#c0392b" d="M${x0},${yp-1}V${yd+4}a4,4 0 0 1 4,-4h${bw-8}a4,4 0 0 1 4,4V${yp-1}z"/><text x="${x0+bw/2}" y="${yd-6}" text-anchor="middle" class="num" style="font-weight:800">${f0(Math.round(m.t.tot))}</text></g><text class="ax" x="${x0+bw/2}" y="${H-10}" text-anchor="middle">${bilShort(m.bil)}</text>`});
+  document.getElementById("trendAmt").innerHTML=`<svg class="chart" viewBox="0 0 ${W} ${H}" role="img">${g}</svg><div class="legend"><span><i style="background:var(--bar)"></i>La bixiyay</span><span><i style="background:#c0392b"></i>Haraaga</span></div>`;
+  // month table
+  const P=i=>i>0?ms[i-1].t:null;
+  document.getElementById("mtbl").innerHTML=`<thead><tr><th>Bisha</th><th>Fasallada</th><th>Ardayda</th><th>Wadarta</th><th>La bixiyay</th>${ANY_D?"<th>Discount</th>":""}<th>Haraaga bishan</th>${ANY_B?"<th>Balance</th>":""}<th>Heerka ururinta</th><th>Isbeddel</th></tr></thead><tbody>`+
+   ms.map((m,i)=>{const p=P(i),dd=p?((m.t.rate-p.rate)*100):null;return`<tr${i===cur?' style="outline:2px solid var(--gold);outline-offset:-2px"':""}><td class="l"><b>${bilName(m.bil)}</b></td><td class="num">${m.t.n}</td><td class="num">${f0(m.t.ard)}</td><td class="num">${f2(m.t.tot)}</td><td class="num">${f2(m.t.paid)}</td>${ANY_D?`<td class="num">${fo(m.t.disc)}</td>`:""}<td class="num">${f2(m.t.due)}</td>${ANY_B?`<td class="num"><b>${fo(m.t.bal)}</b></td>`:""}<td>${pill(m.t.rate)}</td><td class="num" style="font-weight:700;color:${dd==null?"var(--mute)":dd>=0?"var(--good)":"var(--bad)"}">${dd==null?"—":(dd>=0?"▲ +":"▼ ")+dd.toFixed(1)+" dhibcood"}</td></tr>`}).join("")+
+   (ms.length>1?`</tbody><tfoot><tr><td class="l">Wadarta ${ms.length} bilood</td><td></td><td></td><td class="num">${f2(ms.reduce((a,m)=>a+m.t.tot,0))}</td><td class="num">${f2(ms.reduce((a,m)=>a+m.t.paid,0))}</td>${ANY_D?`<td class="num">${f2(ms.reduce((a,m)=>a+(m.t.disc||0),0))}</td>`:""}<td class="num">${f2(ms.reduce((a,m)=>a+m.t.due,0))}</td>${ANY_B?`<td class="num" title="Balance-ka bisha ugu dambaysa">${fo(ms[ms.length-1].t.bal)}</td>`:""}<td>${pill(ms.reduce((a,m)=>a+m.t.paid,0)/ms.reduce((a,m)=>a+m.t.tot,0))}</td><td></td></tr></tfoot>`:"</tbody>");
+}
+
+/* ---- class history ---- */
+const clsSel=document.getElementById("cls");
+const allIds=[...new Set(MONTHS.flatMap(m=>m.rows.map(r=>r.id)))].sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+clsSel.innerHTML=allIds.map(id=>{const c=FASALLADA[id]||{ar:id,so:id};return`<option value="${id}">${c.so} · ${c.ar}</option>`}).join("");
+clsSel.onchange=renderClass;
+function renderClass(){const id=clsSel.value;
+  const rs=MONTHS.map(m=>[m,m.rows.find(r=>r.id===id)]);
+  document.getElementById("ctbl").innerHTML=`<thead><tr><th>Bisha</th><th>Ardayda</th><th>Wadarta</th><th>La bixiyay</th>${ANY_D?"<th>Discount</th>":""}<th>Haraaga bishan</th>${ANY_B?"<th>Balance</th>":""}<th>Heerka ururinta</th><th>Kaalinta (ururinta)</th></tr></thead><tbody>`+
+  rs.map(([m,r])=>{if(!r)return`<tr><td class="l"><b>${bilName(m.bil)}</b></td><td colspan="${6+ANY_D+ANY_B}" class="l empty">Xog lama hayo bishan</td></tr>`;
+    const rank=[...m.rows].sort((a,b)=>b.rate-a.rate).findIndex(x=>x.id===id)+1;
+    return`<tr><td class="l"><b>${bilName(m.bil)}</b></td><td class="num">${f0(r.ard)}</td><td class="num">${f2(r.tot)}</td><td class="num">${f2(r.paid)}</td>${ANY_D?`<td class="num">${fo(r.disc)}</td>`:""}<td class="num">${f2(r.due)}</td>${ANY_B?`<td class="num"><b>${fo(r.bal)}</b></td>`:""}<td>${pill(r.rate)}</td><td class="num">${rank} / ${m.rows.length}</td></tr>`}).join("")+"</tbody>";
+}
+
+/* ---- dropdown menu ---- */
+const nav=document.querySelector("nav"),mis=[...document.querySelectorAll(".mi")];
+const hoverable=matchMedia("(hover:hover) and (min-width:821px)");
+const closeAll=ex=>mis.forEach(m=>{if(m!==ex){m.classList.remove("open");m.querySelector(".mt").setAttribute("aria-expanded","false")}});
+mis.forEach(m=>{const b=m.querySelector(".mt");let t;
+  b.onclick=e=>{e.stopPropagation();const o=!m.classList.contains("open");closeAll(m);m.classList.toggle("open",o);b.setAttribute("aria-expanded",o)};
+  m.onmouseenter=()=>{if(!hoverable.matches)return;clearTimeout(t);closeAll(m);m.classList.add("open");b.setAttribute("aria-expanded","true")};
+  m.onmouseleave=()=>{if(!hoverable.matches)return;t=setTimeout(()=>{m.classList.remove("open");b.setAttribute("aria-expanded","false")},180)};
+});
+document.addEventListener("click",e=>{if(!e.target.closest("nav")){closeAll();nav.classList.remove("open")}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeAll();nav.classList.remove("open")}});
+document.getElementById("menuBtn").onclick=e=>{e.stopPropagation();const o=nav.classList.toggle("open");e.currentTarget.setAttribute("aria-expanded",o)};
+const done=()=>{closeAll();nav.classList.remove("open")};
+document.querySelectorAll("#menu a.di, #menu .ddall").forEach(a=>a.addEventListener("click",e=>{
+  const act=a.dataset.act;
+  if(act){e.preventDefault();if(act==="wa")window.open(document.getElementById("wa").href,"_blank","noopener");if(act==="print")setTimeout(print,50);if(act==="copy"){document.getElementById("copy").click();document.getElementById("kooban").scrollIntoView()}}
+  done()}));
+function buildMenus(){
+  document.getElementById("ddMonths").innerHTML=MONTHS.map((m,i)=>`<button class="di${i===cur?" on":""}" data-m="${i}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>${bilName(m.bil)}</b><small>Wadarta ${f2(m.t.tot)} · Haraa ${f2(m.t.due)}</small></span>${pill(m.t.rate)}</button>`).slice().reverse().join("");
+  document.querySelectorAll("#ddMonths .di").forEach(b=>b.onclick=()=>{cur=+b.dataset.m;sel.value=cur;history.replaceState(null,"","#"+MONTHS[cur].bil);renderMonth();done();scrollTo({top:0,behavior:"smooth"})});
+  const M=MONTHS[cur];
+  ["Dhexe","Sare"].forEach(h=>{document.getElementById("dd"+h).innerHTML=M.rows.filter(r=>r.heer===h).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).map(r=>`<button class="di cls" data-c="${r.id}"><span><span class="ar">${esc(r.ar)}</span><small>${esc(r.so)}</small></span>${pill(r.rate)}</button>`).join("")});
+  document.querySelectorAll("#ddDhexe .di,#ddSare .di").forEach(b=>b.onclick=()=>{clsSel.value=b.dataset.c;renderClass();done();document.getElementById("fasal").scrollIntoView({behavior:"smooth"})});
+}
+/* ---- monthly cashier closing ---- */
+const SUMA=a=>Array.isArray(a)?a.reduce((x,y)=>x+y,0):(a||0);
+const wk=(m,k)=>Array.isArray(m[k])?m[k]:[0,0,0,0];
+const CLOSES=(typeof XISAABXIDH!=="undefined"?XISAABXIDH:[]).map(m=>{
+  const W=i=>{const g=wk(m,"fee_full")[i]+wk(m,"fee_qayb")[i],d=wk(m,"disc_full")[i]+wk(m,"disc_qayb")[i];return{gross:g,disc:d,net:g-d,canc:wk(m,"baajin_inv")[i]+wk(m,"baajin_pay")[i],exp:wk(m,"mushahar")[i]+wk(m,"kharash")[i]}};
+  const weeks=[0,1,2,3].map(W);
+  const T=k=>SUMA(m[k]);
+  const gross=T("fee_full")+T("fee_qayb"),disc=T("disc_full")+T("disc_qayb"),net=gross-disc,canc=T("baajin_inv")+T("baajin_pay"),exp=T("mushahar")+T("kharash");
+  const kale=T("bas")+T("beddel")+T("shahaado"),inc=T("hore")+net+kale+T("deebaaji"),out=canc+exp,baaqi=inc-out;
+  return{...m,weeks,T,gross,disc,net,canc,exp,kale,inc,out,baaqi,variance:m.la_tiriyay-baaqi};
+}).sort((a,b)=>a.bil.localeCompare(b.bil));
+const vPill=v=>Math.abs(v)<0.005?`<span class="pill g"><i>✓</i>0.00</span>`:`<span class="pill b"><i>!</i>${v>0?"+":""}${f2(v)}</span>`;
+const closeOf=bil=>CLOSES.find(c=>c.bil===bil);
+const wdates=bil=>{const[y,m]=bil.split("-").map(Number),last=new Date(y,m,0).getDate(),mm=String(m).padStart(2,"0");return[["01","07"],["08","14"],["15","21"],["22",String(last)]].map(([a,b])=>`${a}/${mm}–${b}/${mm}`)};
+function closeText(c,M){return `Xisaab-xidhka bisha · ${bilName(c.bil)}\nMa'ahad al-Sunna · ${c.lambar}\nQasnajiga: ${c.qasnaji}\n\n`+
+ `• Hadhaa hore: ${f2(c.T("hore"))}\n• Fee dhammaystiran: ${f2(c.T("fee_full"))}\n• Fee qayb ah: ${f2(c.T("fee_qayb"))}\n`+(c.disc?`• Discount: -${f2(c.disc)}\n`:"")+`• Fee saafi: ${f2(c.net)}\n`+
+ (c.T("deebaaji")?`• Deebaaji: ${f2(c.T("deebaaji"))}\n`:"")+(c.kale?`• Bas/Beddel/Shahaado: ${f2(c.kale)}\n`:"")+
+ `\nSoo xarootay: ${f2(c.inc)}\nKa baxday: ${f2(c.out)}\nBaaqi: ${f2(c.baaqi)}\nBangiga lagu shubay: ${f2(c.bangi)}\nLa tiriyay: ${f2(c.la_tiriyay)}\nKala-duwanaansho: ${f2(c.variance)}`+(Math.abs(c.variance)<0.005?" ✓":"")+
+ (c.sharaxaad?`\nSharaxaad: ${c.sharaxaad}`:"")+`\n\nLacagta la filayay: ${f2(c.la_filayay)}\nWeli lama bixin: ${f2(c.aan_bixin)}`}
+function renderClose(){
+  const M=MONTHS[cur],c=closeOf(M.bil),lead=document.getElementById("cLead"),body=document.getElementById("cBody"),kp=document.getElementById("cKpis");
+  if(!c){lead.textContent=`Xisaab-xidhka bisha ${bilName(M.bil)} weli lama gelin.`;kp.innerHTML="";body.innerHTML="";return}
+  lead.innerHTML=`${bilName(M.bil)} · <b>${esc(c.lambar)}</b> · Qasnajiga: ${esc(c.qasnaji)}. Lacagta qasnadda soo gashay, deebaajiga, kharashka, bangiga iyo xaqiijinta, usbuuc kasta.`;
+  const K=[["Soo xarootay",f2(c.inc),"#13315c"],["Fee saafi",f2(c.net),"#16683a"],["Deebaaji",f2(c.T("deebaaji")),"#2d5c99"],["Ka baxday",f2(c.out),"#a4161a"],["Bangiga lagu shubay",f2(c.bangi),"#d9a62e"],["Kala-duwanaansho",f2(c.variance),Math.abs(c.variance)<0.005?"#16683a":"#a4161a"]];
+  kp.innerHTML=K.map(([l,v,col])=>`<div class="kpi" style="--c:${col}"><div class="l">${l}</div><div class="v num">${v}</div>${l==="Kala-duwanaansho"?`<span class="d">${Math.abs(c.variance)<0.005?"✓ Lacagta la tiriyay = baaqi":"Lacagta la tiriyay ≠ baaqi"}</span>`:""}</div>`).join("");
+  const wd=wdates(c.bil);
+  const R4=(l,arr,cls="")=>`<tr class="${cls}"><td class="l">${l}</td>${arr.map(v=>`<td class="num">${v?f2(v):""}</td>`).join("")}<td class="num"><b>${f2(SUMA(arr))}</b></td></tr>`;
+  const R1=(l,v,cls="")=>`<tr class="${cls}"><td class="l">${l}</td><td colspan="4"></td><td class="num"><b>${v}</b></td></tr>`;
+  const H=t=>`<tr class="h"><td colspan="6" class="l">${t}</td></tr>`;
+  const ws=c.weeks;
+  const varOk=Math.abs(c.variance)<0.005;
+  // reconciliation with class invoices
+  const rec=[["Fee saafi (qasnadda) / La bixiyay (biilasha fasallada)",c.net,M.t.paid],["Lacagta la filayay / Wadarta biilasha",c.la_filayay,M.t.tot],["Weli lama bixin / Haraaga biilasha",c.aan_bixin,M.t.due]];
+  body.innerHTML=`${varOk?"":`<div class="card" style="margin-top:18px;border-left:6px solid var(--bad)"><h3 style="color:var(--bad)">Kala-duwanaansho: ${f2(c.variance)}</h3><p style="margin:6px 0 0">Lacagta la tiriyay (${f2(c.la_tiriyay)}) waa ka ${c.variance<0?"yar":"badan"} tahay baaqiga (${f2(c.baaqi)}).${c.sharaxaad?` <b>Sharaxaad:</b> ${esc(c.sharaxaad)}`:""}</p></div>`}
+  <div class="dcard"><div class="dhead"><h3>Xisaab-xidhka · ${bilName(c.bil)}<small>${esc(c.lambar)} · Afarta usbuuc ee bisha</small></h3>${vPill(c.variance)}</div>
+  <div style="overflow-x:auto"><table class="dsec"><thead><tr><th>Qodobka</th>${wd.map((d,i)=>`<th>Usbuuca ${i+1}<span style="display:block;font-weight:500;font-size:11.5px;opacity:.8">${d}</span></th>`).join("")}<th>Wadarta bisha</th></tr></thead><tbody>
+  ${H("A. Hadhaaga hore")}${R4("Hadhaa hore oo soo xarooday",wk(c,"hore"))}
+  ${H("B. Fee-ga soo xarooday")}${R4("Fee dhammaystiran bixiyay",wk(c,"fee_full"))}${R4("Fee qayb ah bixiyay",wk(c,"fee_qayb"))}${R4("Wadarta fee-ga (gross)",ws.map(w=>w.gross),"t")}${R4("Dhimista la bixiyay (discount)",ws.map(w=>w.disc))}${R4("Soo xarootay saafi",ws.map(w=>w.net),"t")}
+  ${H("C. Lacagaha aan la bixin (dhammaadka bisha)")}${R1("Lacagaha la filayay (targeted fee)",f2(c.la_filayay))}${R1("Lacagaha aan weli la bixin (un-paid)",f2(c.aan_bixin))}
+  ${H("D. Baajinta")}${R4("Qaan sheegta la masaxay",wk(c,"baajin_inv"))}${R4("Lacag bixinta la masaxay",wk(c,"baajin_pay"))}${R4("Wadarta baajinta",ws.map(w=>w.canc),"t")}
+  ${H("E. Discounts")}${R4("Full discount",wk(c,"disc_full"))}${R4("Partial discount",wk(c,"disc_qayb"))}
+  ${H("F. Kharashyada")}${R4("Mushahar qaddimis",wk(c,"mushahar"))}${R4("Kharash hawleed",wk(c,"kharash"))}${R4("Wadarta kharashyada",ws.map(w=>w.exp),"t")}
+  ${H("G–I. Lacagaha kale")}${R4("Lacag bas",wk(c,"bas"))}${R4("Lacag beddel",wk(c,"beddel"))}${R4("Lacag shahaado",wk(c,"shahaado"))}
+  ${H("J. Deebaaji")}${R4("Deebaajiga la qabtay",wk(c,"deebaaji"))}${R1("Deebaaji lagu bixiyay faaturaha (qasnadda kuma jiro)",f2(c.via_deebaaji||0))}
+  ${H("K. Wadarta lacagta")}${R1("Soo xarootay (hadhaa hore + fee saafi + kale + deebaaji)",f2(c.inc),"big")}${R1("Ka baxday qasnadda (baajin + kharash)",f2(c.out),"big")}${R1("Baaqi (soo xarootay − ka baxday)",f2(c.baaqi),"big")}
+  ${H("L–M. Bangiga iyo xaqiijinta")}${R1("Lacagta bangiga lagu shubay",f2(c.bangi))}${R1("Lacagta la tiriyay",f2(c.la_tiriyay))}${R1("Kala-duwanaansho (la tiriyay − baaqi)",f2(c.variance),"t")}${c.sharaxaad?`<tr><td class="l">Sharaxaad</td><td colspan="5" class="l" style="white-space:normal">${esc(c.sharaxaad)}</td></tr>`:""}
+  </tbody></table></div>
+  <div class="dbtns noprint"><a class="btn" style="background:#1f8f4e;border-color:#1f8f4e" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(closeText(c,M))}">Ku dir WhatsApp</a></div></div>
+  <div class="grid2" style="margin-top:20px">
+   <div class="card"><h3>Isku-xidhka biilasha fasallada</h3><p class="cap">Xisaab-xidhka qasnadda iyo warbixinta biilasha fasallada ee isla bishaas. Farqiga waxaa keeni kara lacag bil kale loo bixiyay, deebaaji ama arday aan fasal lahayn.</p>
+    <div class="tablewrap"><table><thead><tr><th>Qodobka</th><th>Xisaab-xidh</th><th>Biilasha</th><th>Farqi</th></tr></thead><tbody>${rec.map(([l,a,b])=>{const[x,y]=l.split(" / ");return`<tr><td class="l" style="white-space:normal"><b>${x}</b><span class="so" style="display:block;font-size:12.5px;color:var(--mute)">vs ${y}</span></td><td class="num">${f2(a)}</td><td class="num">${f2(b)}</td><td class="num" style="font-weight:800">${a-b>=0?"+":""}${f2(a-b)}</td></tr>`}).join("")}</tbody></table></div></div>
+   <div class="card"><h3>Usbuuc kasta</h3><p class="cap">Fee saafi ah oo qasnadda soo galay usbuuc kasta.</p><div id="wkChart"></div></div>
+  </div>
+  <div class="tablewrap" style="margin-top:20px"><table><thead><tr><th>Bisha</th><th>Fee saafi</th><th>Deebaaji</th><th>Soo xarootay</th><th>Ka baxday</th><th>Bangiga</th><th>La tiriyay</th><th>Kala-duwanaansho</th></tr></thead><tbody>${CLOSES.map(x=>`<tr${x===c?' style="outline:2px solid var(--gold);outline-offset:-2px"':""}><td class="l"><b>${bilName(x.bil)}</b></td><td class="num">${f2(x.net)}</td><td class="num">${f2(x.T("deebaaji"))}</td><td class="num">${f2(x.inc)}</td><td class="num">${f2(x.out)}</td><td class="num">${f2(x.bangi)}</td><td class="num">${f2(x.la_tiriyay)}</td><td>${vPill(x.variance)}</td></tr>`).join("")}</tbody>${CLOSES.length>1?`<tfoot><tr><td class="l">Wadarta ${CLOSES.length} bilood</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.net,0))}</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.T("deebaaji"),0))}</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.inc,0))}</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.out,0))}</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.bangi,0))}</td><td class="num">${f2(CLOSES.reduce((a,x)=>a+x.la_tiriyay,0))}</td><td class="num"><b>${f2(CLOSES.reduce((a,x)=>a+x.variance,0))}</b></td></tr></tfoot>`:""}</table></div>`;
+  const wrows=c.weeks.map((w,i)=>({ar:`Usbuuca ${i+1}`,so:wd[i],net:w.net,id:"w"+i}));
+  hbars(document.getElementById("wkChart"),wrows,r=>r.net,{v:f2,ax:v=>f0(Math.round(v))},Math.ceil(Math.max(...wrows.map(r=>r.net),1)/500)*500,r=>`<b>${r.ar}</b> · ${r.so}<br>Fee saafi: ${f2(r.net)}`);
+}
+function buildCloseMenu(){
+  document.getElementById("ddClose").innerHTML=CLOSES.length?CLOSES.slice().reverse().map(c=>`<button class="di${c.bil===MONTHS[cur].bil?" on":""}" data-b="${c.bil}"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16v13H4z"/><path d="M8 3v4M16 3v4M4 11h16M9 15l2 2 4-4"/></svg></span><span><b>${bilName(c.bil)}</b><small>Soo xarootay ${f2(c.inc)} · Bangi ${f2(c.bangi)}</small></span>${vPill(c.variance)}</button>`).join(""):`<p class="cap" style="margin:4px 10px">Xisaab-xidh lama gelin.</p>`;
+  document.querySelectorAll("#ddClose .di").forEach(b=>b.onclick=()=>{const i=MONTHS.findIndex(m=>m.bil===b.dataset.b);if(i>=0){cur=i;sel.value=cur;history.replaceState(null,"","#"+MONTHS[cur].bil);renderMonth()}done();document.getElementById("xisaabxidh").scrollIntoView({behavior:"smooth"})});
+}
+const _rm=renderMonth;renderMonth=function(){_rm();buildMenus();renderClose();buildCloseMenu()};
+renderMonth();
+(function(){if(typeof BUILD_INFO==="undefined")return;const I=BUILD_INFO;if(I.updated){const d=new Date(I.updated);document.getElementById("upd").textContent="La cusboonaysiiyay: "+d.getDate()+" "+MAGACA_BILAHA[d.getMonth()]+" "+d.getFullYear()}if(I.warnings&&I.warnings.length){const w=document.getElementById("warn");w.hidden=false;w.innerHTML="<b>Digniin: xogta sheet-ka ayaa u baahan hubin</b><ul>"+I.warnings.map(x=>"<li>"+esc(x)+"</li>").join("")+"</ul>"}})();
+</script>
+</body>
+</html>
