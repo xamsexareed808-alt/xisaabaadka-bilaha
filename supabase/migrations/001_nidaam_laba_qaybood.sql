@@ -160,4 +160,4 @@ $$ select id from auth.users where lower(email) = lower(p_email) limit 1 $$;
 revoke execute on function public.dejin_hubi(text), public.dejin_dhammee(text,uuid,text), public.user_email_ka(text) from public, anon, authenticated;
 grant execute on function public.dejin_hubi(text), public.dejin_dhammee(text,uuid,text), public.user_email_ka(text) to service_role;
 
-insert into public.qaybo (id, magac) values (1, 'Ma''ahad al-Sunna'), (2, 'Qaybta 2aad');
+insert into public.qaybo (id, magac) values (1, 'Ma''ahad al-Sunna'), (2, 'Ma''ahad al-Sunna · Gelinka Dambe');
