@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Xisaabaadka Bilaha · Ma'ahad al-Sunna</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#13315c">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://wpijvzqbdqhagdcoawhu.supabase.co; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="logo-mark.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- Boggan xog kuma jirto. Xogta waxaa laga keenaa Supabase marka qofku galo, xuquuqdana database-ka ayaa ilaaliya (RLS). -->
+<div id="gal" class="gal" hidden></div>
+<div id="app" hidden>
+<div class="qtabs"><div class="wrap" id="qtabs"></div></div>
+<nav><div class="wrap">
+  <a class="brand" href="#"><img class="mark" src="logo-mark.png" alt="" width="38" height="38">Xisaabaadka Bilaha</a>
+  <button class="menu-btn" id="menuBtn" type="button" hidden aria-label="Fur menu-ga" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <ul class="menu" id="menu" hidden>
+    <li class="mi"><button class="mt" aria-expanded="false">Bilaha<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Dooro bisha</p><div id="ddMonths" class="ddl"></div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Fasallada<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd wide"><div class="ddcols" id="ddHeer"></div>
+      <a class="ddall" href="#fasallada">Arag shaxda dhammaan fasallada →</a></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Warbixin<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Warbixinta maamulka</p><div class="ddl">
+        <a href="#kooban" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></span><span><b>Warbixin degdeg ah</b><small>Qoraalka kooban ee bisha</small></span></a>
+        <a href="#" class="di" data-act="wa"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9.5 9.5c.5 2 2.5 4 4.5 4.5l1-1.2 1.8.8-.3 1.6c-3.5.3-7.4-3.6-7.1-7.1l1.6-.3.8 1.8z"/></svg></span><span><b>Ku dir WhatsApp</b><small>U dir maamulka</small></span></a>
+        <a href="#" class="di" data-act="print"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg></span><span><b>Daabac / PDF</b><small>Warbixin dhammaystiran</small></span></a>
+        <a href="#" class="di" data-act="copy"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></span><span><b>Koobi garee qoraalka</b><small>Si aad meel kale ugu dhejiso</small></span></a>
+      </div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Isbeddelka<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Bilaha la barbardhigay</p><div class="ddl">
+        <a href="#trendRateC" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M4 15l5-5 4 3 7-7"/></svg></span><span><b>Heerka ururinta bil kasta</b><small>Khadka isbeddelka</small></span></a>
+        <a href="#trendAmtC" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 17V9M11 17V5M16 17v-6"/></svg></span><span><b>La bixiyay iyo haraaga</b><small>Wadarta bil kasta</small></span></a>
+        <a href="#mtbl" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg></span><span><b>Shaxda bilaha</b><small>Discount, Balance, isbeddel</small></span></a>
+        <a href="#fasal" class="di"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span><span><b>Taariikhda fasalka</b><small>Hal fasal, bil kasta</small></span></a>
+      </div></div></li>
+    <li class="mi"><button class="mt" aria-expanded="false">Xisaab-xidh<svg class="cv" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      <div class="dd"><p class="ddh">Xisaab-xidhka bisha</p><div id="ddClose" class="ddl"></div><a class="ddall" href="#xisaabxidh">Arag xisaab-xidhka bishan →</a></div></li>
+  </ul>
+</div></nav>
+
+<div class="lh"><img src="logo-full.png" alt="Machadka Al-Sunnah · Ee barashada Culuumta Shareecada · معهد السنة الثانوي لعلوم الشريعة" width="859" height="122"></div>
+<div id="view"></div>
+<footer><div class="wrap"><span><b>Xisaabaadka Bilaha</b> · Ma'ahad al-Sunna</span><span id="src"></span><span id="upd"></span></div></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<template id="t-warbixin">
+<header class="band hero" style="padding-bottom:64px"><div class="wrap">
+  <div>
+    <p class="chip">Xafiiska Xisaabaadka · Warbixinta ururinta</p>
+    <h1>Ururinta bisha <em id="hBil">…</em></h1>
+    <p class="sub" id="hSub">Biilasha fasallada iyo lacagta la ururiyay.</p>
+    <div class="pick noprint"><label for="bil">Dooro bisha:</label><select id="bil"></select>
+      <button class="btn line" style="color:#fff;border-color:rgba(255,255,255,.45)" id="printBtn">Daabac / PDF</button></div>
+  </div>
+  <div class="ring" id="ring"></div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="kpis" id="kpis"></div></div></section>
+
+<section class="band" id="kooban" style="padding-top:8px"><div class="wrap grid2">
+  <div class="card">
+    <h3>Warbixin degdeg ah</h3>
+    <p class="cap">Qoraal diyaar ah oo aad u diri karto maamulka (WhatsApp, email).</p>
+    <pre class="summary" id="summary"></pre>
+    <div class="row noprint" style="margin-top:12px"><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener" style="background:#1f8f4e;border-color:#1f8f4e">Ku dir WhatsApp</a><button class="btn line" id="copy">Koobi garee qoraalka</button><span id="copied" class="cap" style="margin:0"></span></div>
+  </div>
+  <div class="card">
+    <h3>Haraaga fasal kasta</h3>
+    <p class="cap">Lacagta aan weli la bixin, laga bilaabo kan ugu badan. Dul mar bar si aad u aragto faahfaahinta.</p>
+    <div id="dueChart"></div>
+  </div>
+</div></section>
+
+<section class="band" id="fasallada" style="background:var(--tint)"><div class="wrap">
+  <h2>Fasallada</h2>
+  <p class="lead">Riix cinwaan kasta si aad u kala soocdo. Heerka ururinta: <span class="pill g"><i>●</i>95%+ fiican</span> <span class="pill w"><i>▲</i>85–95% dhexdhexaad</span> <span class="pill b"><i>■</i>ka hooseeya 85%</span></p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Heerka"><button data-h="all" aria-pressed="true">Dhammaan</button></div>
+    <input type="search" id="q" placeholder="Raadi fasal…" aria-label="Raadi fasal">
+  </div>
+  <div class="tablewrap"><table id="tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+  <div class="card" style="margin-top:20px">
+    <h3>Heerka ururinta fasal kasta</h3>
+    <p class="cap">Boqolkiiba inta la bixiyay marka loo eego wadarta biilasha. Xariiqda dhibcaha leh waa celceliska dugsiga.</p>
+    <div id="rateChart"></div>
+  </div>
+</div></section>
+
+<section class="band" id="bilaha"><div class="wrap">
+  <h2>Isbeddelka bilaha</h2>
+  <p class="lead">Wadarta dugsiga bil kasta. Bil kasta oo cusub oo lagu daro xogta ayaa halkan si toos ah ugu soo baxaysa.</p>
+  <div class="grid2">
+    <div class="card" id="trendRateC"><h3>Heerka ururinta bil kasta</h3><p class="cap">Boqolkiiba la ururiyay.</p><div id="trendRate"></div></div>
+    <div class="card" id="trendAmtC"><h3>La bixiyay iyo haraaga</h3><p class="cap">Wadarta biilasha bil kasta, oo loo kala qaaday la bixiyay iyo haraaga.</p><div id="trendAmt"></div></div>
+  </div>
+  <div class="tablewrap" style="margin-top:20px"><table id="mtbl"></table></div>
+</div></section>
+
+<section class="band" id="xisaabxidh"><div class="wrap">
+  <h2>Xisaab-xidhka bisha</h2>
+  <p class="lead" id="cLead"></p>
+  <div class="kpis" id="cKpis" style="margin-top:0;--cols:6"></div>
+  <div id="cBody"></div>
+</div></section>
+
+<section class="band" id="fasal" style="background:var(--tint)"><div class="wrap">
+  <h2>Taariikhda fasalka</h2>
+  <p class="lead">Dooro fasal si aad u aragto tirooyinkiisa bil kasta.</p>
+  <div class="tools"><select id="cls" aria-label="Dooro fasal"></select></div>
+  <div class="tablewrap"><table id="ctbl"></table></div>
+</div></section>
+
+</main>
+</template>
+<script src="supabase.js"></script>
+<script src="warbixin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

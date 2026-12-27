@@ -16,3 +16,11 @@ Siraha (Settings → Secrets and variables → Actions):
 - `SITE_PASSWORD`: password-ka bogga.
 
 Repo-gan kuma jiro xog cad: `src/` waa qaabka bogga oo keliya, `index.html` waa nuqulka la qufulay.
+
+## Nidaamka labada qaybood (`nidaam/`)
+
+Bog gaar ah oo qof kastaa ku galo email iyo password (Supabase). Kan kore (`index.html`) waxba kama beddelin.
+
+- `nidaam/`: bogga. Xog kuma jirto; furaha ku jira waa kan dadweynaha.
+- `supabase/migrations/`: jadwallada iyo xuquuqda (RLS): milkiiluhu labada qaybood, qasnajigu qaybtiisa oo keliya.
+- `supabase/functions/dadka/`: samaynta iyo ka saarista akoonnada.
